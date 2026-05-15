@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dede Sutarjo | Web Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0B0F14;
+            --bg-secondary: #111827;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-cyan: #22D3EE;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --glow-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+        }
+
+        /* Background Decorations */
+        .glow-blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.07) 0%, rgba(34, 211, 238, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob-1 { top: -100px; right: -100px; }
+        .blob-2 { bottom: -100px; left: -100px; }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Left Column (Sticky Profile) */
+        .profile-sidebar {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .profile-header {
+            text-align: center;
+        }
+
+        .profile-img-container {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-cyan);
+            padding: 5px;
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .profile-img-container svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--text-secondary);
+        }
+
+        .name {
+            font-size: 2rem;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .title {
+            color: var(--accent-cyan);
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            color: var(--accent-cyan);
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: var(--accent-cyan);
+        }
+
+        /* Right Column (Scrollable Content) */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            flex-grow: 1;
+        }
+
+        .summary-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Experience & Education Cards */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--accent-cyan);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -7px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-color);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-meta {
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .timeline-list {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .timeline-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .timeline-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(34, 211, 238, 0.3);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: rgba(34, 211, 238, 0.1);
+            color: var(--accent-cyan);
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex-grow: 1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tech-item {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            opacity: 0.7;
+        }
+
+        /* Skills Chips */
+        .skills-group {
+            margin-bottom: 24px;
+        }
+
+        .skills-group h4 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(34, 211, 238, 0.05);
+            color: var(--accent-cyan);
+        }
+
+        /* Button Styling */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: var(--accent-cyan);
+            color: var(--bg-color);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 16px;
+            transition: var(--transition);
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+        }
+
+        .btn-download svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--bg-color);
+            stroke-width: 2.5;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .name {
+                font-size: 1.75rem;
+            }
+
+            .glass {
+                padding: 24px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="profile-sidebar reveal">
+            <div class="glass profile-header">
+                <div class="profile-img-container">
+                    <!-- Profile Photo -->
+                    <img src="profil.jpeg" alt="Dede Sutarjo Profile Photo">
+                </div>
+                <h1 class="name">Dede Sutarjo</h1>
+                <p class="title">Web Developer</p>
+                
+                <div class="contact-info">
+                    <a href="mailto:dedesutarjo5@gmail.com" class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        dedesutarjo5@gmail.com
+                    </a>
+                    <a href="tel:082115134061" class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        082115134061
+                    </a>
+                    <span class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Bandung, Indonesia
+                    </span>
+                </div>
+            </div>
+
+            <div class="glass reveal">
+                <h2 class="section-title" style="font-size: 1.1rem; margin-bottom: 16px;">Keahlian</h2>
+                
+                <div class="skills-group">
+                    <h4>Front-End</h4>
+                    <div class="skills-container">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="skills-group">
+                    <h4>Back-End</h4>
+                    <div class="skills-container">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+
+                <div class="skills-group">
+                    <h4>Tools & More</h4>
+                    <div class="skills-container">
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="CV_ATS_DEDESUTARJO.pdf" class="btn-download reveal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                UNDUH CV (PDF)
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section class="glass reveal">
+                <h2 class="section-title">Tentang Saya</h2>
+                <p class="summary-text">
+                    Saya adalah seorang Web Developer dengan keahlian dalam HTML, CSS, PHP, dan JavaScript. 
+                    Saya memiliki ketertarikan dalam membangun website yang interaktif, responsif, dan user-friendly. 
+                    Dengan pengalaman dalam pengembangan front-end dan dasar back-end, saya siap menghadapi tantangan baru dalam dunia teknologi.
+                </p>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="glass reveal">
+                <h2 class="section-title">Pengalaman Kerja</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Crew Store (Administrasi & Operasional)</h3>
+                            <p class="timeline-meta">PT Sumber Alfaria Trijaya, Tbk | 2023 – 2024</p>
+                            <ul class="timeline-list">
+                                <li>Melakukan pencatatan transaksi dan laporan penjualan harian.</li>
+                                <li>Mengelola data stok barang dan administrasi toko.</li>
+                                <li>Membantu proses rekap kas dan penyesuaian data.</li>
+                                <li>Memberikan pelayanan kepada pelanggan dengan komunikasi yang baik.</li>
+                                <li>Terbiasa bekerja dengan target, jadwal shift, dan tanggung jawab.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Praktek Kerja Lapangan (Apps Mobile Developer)</h3>
+                            <p class="timeline-meta">PT Java Genius All Technology | 2022</p>
+                            <ul class="timeline-list">
+                                <li>Merancang algoritma aplikasi dengan JavaScript dan Python untuk meningkatkan efisiensi coding.</li>
+                                <li>Membantu pengembangan UI/UX aplikasi mobile menggunakan Figma dan HTML/CSS.</li>
+                                <li>Mengelola administrasi dan dokumentasi proyek secara sistematis menggunakan Microsoft Excel.</li>
+                                <li>Berhasil memperoleh Sertifikat PKL 2022 sebagai Apps Mobile Developer berkat kontribusi aktif dalam tim.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="reveal">
+                <h2 class="section-title">Proyek Terpilih</h2>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="glass project-card">
+                        <div class="project-header">
+                            <span class="project-tag">Ujikom</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        </div>
+                        <h3>Pengaduan Masyarakat</h3>
+                        <p class="project-desc">Sistem berbasis web untuk pelaporan keluhan masyarakat secara daring, pelacakan status, dan manajemen petugas (Admin).</p>
+                        <div class="tech-stack">
+                            <span class="tech-item">PHP</span>
+                            <span class="tech-item">MySQL</span>
+                            <span class="tech-item">HTML/CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="glass project-card">
+                        <div class="project-header">
+                            <span class="project-tag">PKL Project</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        </div>
+                        <h3>Catatan Perjalanan</h3>
+                        <p class="project-desc">Aplikasi web untuk mencatat riwayat perjalanan pengguna secara sistematis dengan sistem autentikasi dan CRUD lengkap.</p>
+                        <div class="tech-stack">
+                            <span class="tech-item">PHP</span>
+                            <span class="tech-item">MySQL</span>
+                            <span class="tech-item">Bootstrap</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="glass project-card">
+                        <div class="project-header">
+                            <span class="project-tag">Game Dev</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        </div>
+                        <h3>Shooting Ball</h3>
+                        <p class="project-desc">Game mobile interaktif dengan kontrol sentuh dan sistem skor otomatis yang diimplementasikan pada perangkat Android.</p>
+                        <div class="tech-stack">
+                            <span class="tech-item">MIT App Inventor</span>
+                            <span class="tech-item">Android SDK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education & Certs -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+                <section class="glass reveal">
+                    <h2 class="section-title">Pendidikan</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>SMKN 1 Talaga</h3>
+                                <p class="timeline-meta">Teknik Komputer & Informatika | 2020 - 2023</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                                <h3>Universitas Komputer Indonesia</h3>
+                                <p class="timeline-meta">Sistem Informasi | 2024 - Sekarang</p>
+                            </div>
+                    </div>
+                </section>
+
+                <section class="glass reveal">
+                    <h2 class="section-title">Sertifikasi</h2>
+                    <ul class="timeline-list">
+                        <li>Sertifikasi Software Engineering (BNSP, 2023)</li>
+                        <li>Sertifikat PKL 2022 (Apps Mobile Developer)</li>
+                        <li>Sertifikat Magang 2025 (Web Developer & UI/UX Designer)</li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Dede Sutarjo. Dibuat dengan dedikasi di Bandung.</p>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Background blob follow effect (optional flair)
+        document.addEventListener('mousemove', (e) => {
+            const b1 = document.querySelector('.blob-1');
+            const b2 = document.querySelector('.blob-2');
+            
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            b1.style.transform = `translate(${x/50}px, ${y/50}px)`;
+            b2.style.transform = `translate(${-x/50}px, ${-y/50}px)`;
+        });
+    </script>
+</body>
+</html>
